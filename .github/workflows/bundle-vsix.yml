@@ -310,7 +310,10 @@ jobs:
           set -euo pipefail
           VSIX="$(ls dist-vsix/*.vsix)"
           ls -lh "$VSIX"
-          unzip -l "$VSIX"
+          # 不用 `unzip -l`：Windows 的 Git Bash 不带 unzip（实测
+          # "unzip: command not found"，包已打好却在校验这步挂掉）。
+          # scripts/vsix-ls.mjs 用 Node 解析中央目录，跨平台且零依赖。
+          node scripts/vsix-ls.mjs "$VSIX"
           # 共享校验：平台包必须含当前平台二进制 + 初始化脚本；仓库内部文件（除 scripts/init-project/）一律禁止
           bash scripts/check-vsix.sh "$VSIX" --platform
 

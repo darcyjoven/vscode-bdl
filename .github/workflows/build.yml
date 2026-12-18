@@ -108,7 +108,11 @@ jobs:
         run: |
           set -eux
           ls -l dist-vsix/*.vsix
-          unzip -l dist-vsix/*.vsix
+          # 不用 `unzip -l`：Windows 的 Git Bash 不带 unzip（bundle-vsix.yml
+          # 的 win32 job 实测踩过）。scripts/vsix-ls.mjs 用 Node 解析中央
+          # 目录，跨平台且零依赖——本 job 虽只跑 ubuntu，也统一走同一条路，
+          # 免得以后加 Windows job 再踩一次。
+          node scripts/vsix-ls.mjs dist-vsix/*.vsix
           # 共享校验：必需文件（含初始化脚本）+ 禁止文件；不再用"文件数 ≤ N"的魔法数字
           bash scripts/check-vsix.sh dist-vsix/*.vsix --dev
 

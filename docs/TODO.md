@@ -772,8 +772,13 @@ BDL_LSP_VERSION=0.3.13 node scripts/package-vsix.mjs
 ### D.4 校验产物
 
 ```bash
-unzip -l dist-vsix/4gl-full-<version>-linux-x64.vsix
-rm -rf /tmp/bdl-vsix && unzip -q dist-vsix/*.vsix -d /tmp/bdl-vsix
+# 列内容用 scripts/vsix-ls.mjs（Node，跨平台、零依赖）：
+# Windows 的 Git Bash 不带 unzip，本地也会踩同一个坑
+node scripts/vsix-ls.mjs dist-vsix/4gl-full-<version>-linux-x64.vsix
+# 一并跑共享校验（必需文件 + 禁止文件 + 条目数护栏）
+bash scripts/check-vsix.sh dist-vsix/4gl-full-<version>-linux-x64.vsix --platform
+
+rm -rf /tmp/bdl-vsix && unzip -q dist-vsix/*.vsix -d /tmp/bdl-vsix   # 解包（需要 unzip 或等价工具）
 /tmp/bdl-vsix/extension/bin/bdl-lsp version
 ```
 
