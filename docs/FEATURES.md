@@ -5,7 +5,7 @@
 >
 > | 项目 | 值 |
 > |---|---|
-> | 覆盖版本 | `bdl-lsp v0.3.13` · `tiptop v0.1.8` · `vscode-bdl v0.6.2` |
+> | 覆盖版本 | `bdl-lsp v0.3.20` · `tiptop v0.1.14` · `vscode-bdl v0.9.7` |
 > | 生成日期 | 2026-10-24 |
 > | 权威细节 | 诊断码见 `bdl-lsp/docs/DIAGNOSTICS.md`；用户可见用法见 [`README.md`](../README.md) |
 >
@@ -87,7 +87,7 @@ VSC 插件默认**零配置**：不连库、不写工作区、不跑后台任务
 | B7 | 重命名 | LSP | `prepare` + `rename`；**只改当前文件**、大小写不敏感、不动字符串 |
 | B8 | 快速修复（Code Action） | LSP | 仅 `quickfix`：字段名写错时的改名建议 |
 | B9 | 语义高亮 | LSP（VSC 渲染） | `semanticTokens/full`；只发**用户自定义符号**（关键字/字符串交给 TextMate）；函数 `declaration`、常量 `readonly`、GLOBALS 块 `static` |
-| B10 | 格式化 | LSP | `.4gl` / `.global`；`bdl.format.keywords`（unchanged/upper/lower，`lower` 同时作用于关键字补全）+ `indentStyle` + `indentSize`；安全守卫：有 `ERROR` 不格式化、幂等；**`.per` 一律不格式化** |
+| B10 | 格式化 | LSP | `.4gl` / `.global`；`bdl.format.keywords`（unchanged/upper/lower，`lower` 同时作用于关键字补全）+ `indentStyle` + `indentSize`；安全守卫：有 `ERROR` 不格式化、幂等；**`.per` 一律不格式化**；受保护区域：**字符串内容（含跨行字符串）**与 **SQL 语句**一个字符都不动；跨行 `CALL`/`RUN` 的续行（参数与 `RETURNING`）多缩进一级 |
 | B11 | 游标 / PREPARE 符号 | LSP | `PREPARE` / `DECLARE CURSOR` 声明；`EXECUTE`/`FETCH`/`OPEN`/`CLOSE`/`FOREACH` 悬停与跳转；同步接入大纲/补全/语义高亮 |
 
 > VSC 侧快捷键由 VSCode 提供：`F12` 跳转、`Shift+F12` 引用、`F2` 重命名、`Ctrl+.` 快速修复、`Shift+Alt+F` 格式化。
